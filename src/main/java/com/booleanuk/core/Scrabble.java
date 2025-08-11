@@ -4,9 +4,10 @@ import java.util.Map;
 
 public class Scrabble {
     Map<Character, Integer> letterScores;
+    Alphabet a;
 
-    public Scrabble() {
-        Alphabet a = new Alphabet();
+    public Scrabble(Alphabet a) {
+        this.a = a;
         this.letterScores = a.getLetterScores();
     }
 
