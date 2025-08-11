@@ -3,11 +3,10 @@ package com.booleanuk.core;
 import java.util.Map;
 
 public class Scrabble {
-    Map<Character, Integer> letterScores;
+    private Map<Character, Integer> letterScores;
 
-    public Scrabble() {
-        Alphabet a = new Alphabet();
-        this.letterScores = a.getLetterScores();
+    public Scrabble(AlphabetInterface alphabet) {
+        this.letterScores = alphabet.getLetterScores();
     }
 
     public int score(String word) {
@@ -15,8 +14,7 @@ public class Scrabble {
 
         for (char ch : word.toCharArray()) {
             if (this.letterScores.containsKey(ch)) {
-                int score = this.letterScores.get(ch);
-                total += score;
+                total += this.letterScores.get(ch);
             }
         }
 
